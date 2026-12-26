@@ -1,0 +1,6 @@
+/Data/
+/Practice/
+*.csv
+*.zip
+.env
+*.log
