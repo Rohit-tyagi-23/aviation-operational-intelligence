@@ -46,6 +46,7 @@ Transportation, Bureau of Transportation Statistics.
 | SQL/01_create_schema.sql | Database and table creation |
 | SQL/02_import_data.sql | CSV ingestion and null handling |
 | SQL/03_validate_data.sql | Initial data validation |
+| SQL/04_exploratory_data_analysis.sql | Flight statistics, monthly trends and airline reliability |
 
 ## Setup Instructions
 
@@ -72,12 +73,36 @@ Raw datasets are excluded from this repository.
 - The dataset represents historical US domestic
   flight operations in 2015.
 
+## Initial Findings
+
+- Analyzed 5,819,079 flight records across 14 airlines.
+- Recorded 89,884 cancellations (1.54%) and 15,187
+  diversions (0.26%).
+- Average recorded arrival delay was 4.41 minutes.
+- July recorded the highest flight volume at 520,718 flights.
+- February had the highest cancellation rate at 4.78%,
+  while September had the lowest at 0.45%.
+- Hawaiian Airlines achieved the highest on-time arrival
+  rate at 88.67%, compared with Spirit Airlines at 70.29%.
+- The dataset contains 628 unique origin identifiers and
+  629 destination identifiers against 322 airport reference
+  records, highlighting a data consistency issue.
+
+### Metric Definition
+
+On-time arrival means arriving less than 15 minutes late.
+Cancelled flights, diverted flights and flights with missing
+arrival delays are excluded from the on-time calculation.
+
+These findings represent historical 2015 operations and
+do not establish the causes of performance differences.
+
 ## Project Progress
 
 - [x] Database design
 - [x] Dataset ingestion
 - [x] Initial record-count validation
-- [ ] Exploratory data analysis
+- [x] Exploratory data analysis
 - [ ] Advanced SQL analysis
 - [ ] Data cleaning and quality checks
 - [ ] Views and query optimization
