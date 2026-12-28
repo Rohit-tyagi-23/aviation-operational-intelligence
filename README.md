@@ -103,8 +103,52 @@ do not establish the causes of performance differences.
 - [x] Dataset ingestion
 - [x] Initial record-count validation
 - [x] Exploratory data analysis
+- [x] Relational analysis and relationship validation
 - [ ] Advanced SQL analysis
 - [ ] Data cleaning and quality checks
 - [ ] Views and query optimization
 - [ ] Power BI dashboard
 - [ ] Final insights and documentation
+
+## Relational Analysis and Data Quality
+
+### Relationship Validation
+
+| Relationship | Matched Records | Match Rate |
+|---|---:|---:|
+| Flights - Airlines | 5,819,079 | 100% |
+| Flights - Origin Airports | 5,332,914 | 91.65% |
+| Flights - Destination Airports | 5,332,914 | 91.65% |
+
+### Data Quality Findings
+
+- Identified 486,165 flights in October with
+  unmatched origin and destination airport identifiers.
+- Numeric airport identifiers could not be matched
+  directly with the three-letter airport reference codes.
+- All other months achieved 100% airport matching.
+- All original flight records have been retained.
+- Airport-level analysis excludes unmatched records
+  until a reliable identifier mapping is established.
+
+### Airport Performance Insights
+
+Based on matched records, excluding October:
+
+- Atlanta recorded the highest scheduled departure
+  volume with 346,836 flights.
+- Chicago O'Hare recorded the highest average
+  departure delay among the ten busiest airports
+  at 14.15 minutes.
+- Minneapolis recorded the lowest average departure
+  delay among these ten airports at 7.26 minutes.
+
+### SQL Techniques Applied
+
+- INNER JOIN
+- LEFT JOIN
+- Multiple-table JOINs
+- Anti JOIN for data quality validation
+- Table aliases
+- Aggregation across related tables
+- GROUP BY and HAVING with JOINs
