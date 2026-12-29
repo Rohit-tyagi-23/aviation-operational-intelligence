@@ -105,6 +105,8 @@ do not establish the causes of performance differences.
 - [x] Exploratory data analysis
 - [x] Relational analysis and relationship validation
 - [x] Flight disruption classification and benchmark analysis
+- [x] Data quality assessment and date preparation
+- [x] Weekday operational performance analysis
 - [ ] Advanced SQL analysis
 - [ ] Data cleaning and quality checks
 - [ ] Views and query optimization
@@ -199,3 +201,60 @@ Based on matched records, excluding October:
 - Correlated subqueries
 - Benchmark-based filtering
 - Conditional flight categorization
+
+## Data Quality and Date Analysis
+
+### Missing Data Assessment
+
+| Flight Status | Missing Departure Delay | Missing Arrival Delay | Missing Tail Number |
+|---|---:|---:|---:|
+| Not Cancelled or Diverted | 0 | 0 | 0 |
+| Cancelled | 86,153 | 89,884 | 14,721 |
+| Diverted | 0 | 15,187 | 0 |
+| Total | 86,153 | 105,071 | 14,721 |
+
+### Data Preparation Strategy
+
+- Preserved all 5,819,079 original flight records.
+- Confirmed that missing delay and aircraft identifier
+  values occur among disrupted flights.
+- Retained missing delay values rather than replacing
+  them with zero.
+- Constructed flight dates from separate year, month
+  and day columns using STR_TO_DATE and CTEs.
+- Preserved unresolved airport identifiers pending
+  a reliable mapping.
+
+### Weekday Operational Performance
+
+| Weekday | Total Flights | Cancelled Flights | Cancellation Rate |
+|---|---:|---:|---:|
+| Monday | 865,543 | 21,073 | 2.43% |
+| Tuesday | 844,600 | 15,072 | 1.78% |
+| Wednesday | 855,897 | 10,729 | 1.25% |
+| Thursday | 872,521 | 12,291 | 1.41% |
+| Friday | 862,209 | 8,805 | 1.02% |
+| Saturday | 700,545 | 8,749 | 1.25% |
+| Sunday | 817,764 | 13,165 | 1.61% |
+
+### Key Findings
+
+- Monday recorded the highest cancellation rate
+  at 2.43%.
+- Friday recorded the lowest cancellation rate
+  at 1.02%.
+- Thursday recorded the highest scheduled flight
+  volume with 872,521 flights.
+- All 5,714,008 non-cancelled and non-diverted
+  flights had complete departure delay, arrival
+  delay and tail number information.
+
+### SQL Techniques Applied
+
+- String functions
+- Numeric functions
+- Date functions
+- NULL handling
+- Data quality assessment
+- Common Table Expressions (CTEs)
+- Date-based operational analysis
