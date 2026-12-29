@@ -104,6 +104,7 @@ do not establish the causes of performance differences.
 - [x] Initial record-count validation
 - [x] Exploratory data analysis
 - [x] Relational analysis and relationship validation
+- [x] Flight disruption classification and benchmark analysis
 - [ ] Advanced SQL analysis
 - [ ] Data cleaning and quality checks
 - [ ] Views and query optimization
@@ -152,3 +153,49 @@ Based on matched records, excluding October:
 - Table aliases
 - Aggregation across related tables
 - GROUP BY and HAVING with JOINs
+
+## Flight Disruption and Benchmark Analysis
+
+### Flight Operational Status
+
+| Flight Status | Total Flights | Percentage |
+|---|---:|---:|
+| On Time | 4,650,569 | 79.92% |
+| Delayed | 1,063,439 | 18.28% |
+| Cancelled | 89,884 | 1.54% |
+| Diverted | 15,187 | 0.26% |
+| Total | 5,819,079 | 100% |
+
+### Key Findings
+
+- The on-time arrival rate among eligible flights
+  was 81.39%.
+- Six of the fourteen airlines exceeded the overall
+  average departure delay.
+- Spirit Airlines recorded the highest average
+  departure delay at 15.94 minutes, followed by
+  United Airlines at 14.44 minutes.
+- Eleven airlines recorded more than 100,000 flights.
+- Consolidating origin and destination identifiers
+  returned 629 unique raw airport identifiers,
+  including numeric and alphabetic codes.
+
+### Metric Definitions
+
+- Delayed flights arrived at least 15 minutes late.
+- Flight status percentages use all scheduled flights
+  as the denominator.
+- The eligible on-time arrival rate excludes cancelled,
+  diverted and missing-arrival-delay records.
+- Departure delay benchmarking includes all records
+  with non-null departure delays.
+
+### SQL Techniques Applied
+
+- CASE WHEN
+- UNION and UNION ALL
+- Scalar subqueries
+- Multi-row subqueries
+- Correlated subqueries
+- Benchmark-based filtering
+- Conditional flight categorization
