@@ -108,6 +108,8 @@ do not establish the causes of performance differences.
 - [x] Data quality assessment and date preparation
 - [x] Weekday operational performance analysis
 - [x] Airline performance ranking and monthly consistency analysis
+- [x] Temporal trend and rolling cancellation analysis
+- [x] Airline performance segmentation
 - [ ] Advanced SQL analysis
 - [ ] Data cleaning and quality checks
 - [ ] Views and query optimization
@@ -294,3 +296,67 @@ performance and monthly operational consistency.
 - DENSE_RANK()
 - Common Table Expressions (CTEs)
 - Conditional aggregation
+
+## Temporal Trend and Performance Segmentation
+
+Advanced window functions were applied to analyse
+monthly flight volumes, cancellation trends and
+relative airline punctuality.
+
+### Monthly Flight Volume Analysis
+
+- March recorded the highest month-over-month
+  flight volume growth of 17.50%.
+- September experienced the largest monthly
+  decline of 8.93%.
+- July recorded the highest monthly flight volume
+  with 520,718 flights.
+- The cumulative annual flight count reached
+  5,819,079.
+
+### Cancellation Trend Analysis
+
+- February recorded the highest monthly
+  cancellation rate of 4.78%.
+- March experienced the largest monthly reduction
+  of 2.60 percentage points.
+- November recorded the lowest three-month
+  rolling cancellation rate of 0.64%.
+- The rolling cancellation rate increased to
+  1.05% in December.
+
+### Airline Performance Segmentation
+
+| Performance Tier | Airlines |
+|---|---|
+| Top Tier | Hawaiian, Alaska, Delta, American |
+| Upper Middle Tier | SkyWest, US Airways, Southwest, Virgin America |
+| Lower Middle Tier | Atlantic Southeast, United, American Eagle |
+| Bottom Tier | JetBlue, Frontier, Spirit |
+
+### Methodology and Limitations
+
+- Month-over-month changes compare consecutive
+  months within the historical 2015 dataset.
+- Rolling cancellation rates are calculated using
+  cumulative cancellations divided by total flight
+  volume within each rolling window.
+- January and February use partial rolling windows.
+- Airline segmentation uses NTILE(4) to create
+  four approximately equal-sized groups.
+- Airline tiers represent relative punctuality
+  among eligible flights, not industry-standard
+  classifications or comprehensive reliability.
+- Flight volume is not a direct measure of
+  passenger demand.
+
+### SQL Concepts Applied
+
+- LAG()
+- NTILE()
+- Running totals
+- Rolling calculations
+- Window frames
+- Month-over-month percentage change
+- Common Table Expressions
+- Conditional categorisation
