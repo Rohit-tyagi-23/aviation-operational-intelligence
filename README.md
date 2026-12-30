@@ -107,6 +107,7 @@ do not establish the causes of performance differences.
 - [x] Flight disruption classification and benchmark analysis
 - [x] Data quality assessment and date preparation
 - [x] Weekday operational performance analysis
+- [x] Airline performance ranking and monthly consistency analysis
 - [ ] Advanced SQL analysis
 - [ ] Data cleaning and quality checks
 - [ ] Views and query optimization
@@ -258,3 +259,38 @@ Based on matched records, excluding October:
 - Data quality assessment
 - Common Table Expressions (CTEs)
 - Date-based operational analysis
+
+## Airline Performance Ranking and Consistency
+
+Window functions were used to evaluate annual airline
+performance and monthly operational consistency.
+
+### Key Findings
+
+- Hawaiian Airlines ranked first annually with an
+  on-time arrival rate of 88.67%.
+- Spirit Airlines ranked last at 70.29%.
+- The difference between the highest and lowest
+  on-time rates was 18.38 percentage points.
+- Alaska, Delta and Hawaiian ranked among the top
+  three in 10 out of 12 months.
+- Alaska achieved the best average monthly rank of 2.33.
+- US Airways had only six eligible months observed.
+
+### Methodology
+
+- Rankings exclude cancelled, diverted and flights
+  with missing arrival delays.
+- Monthly rankings are calculated independently.
+- Average monthly ranks give equal weight to each
+  observed month.
+- Rankings measure punctuality, not overall reliability.
+
+### SQL Concepts Applied
+
+- Window functions
+- OVER()
+- PARTITION BY
+- DENSE_RANK()
+- Common Table Expressions (CTEs)
+- Conditional aggregation
