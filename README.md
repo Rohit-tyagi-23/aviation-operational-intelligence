@@ -110,7 +110,10 @@ do not establish the causes of performance differences.
 - [x] Airline performance ranking and monthly consistency analysis
 - [x] Temporal trend and rolling cancellation analysis
 - [x] Airline performance segmentation
-- [ ] Advanced SQL analysis
+- [x] Advanced SQL analysis
+- [x] Airline reliability scoring
+- [x] Delay cause contribution analysis
+- [x] Route and airport disruption analysis
 - [ ] Data cleaning and quality checks
 - [ ] Views and query optimization
 - [ ] Power BI dashboard
@@ -360,3 +363,91 @@ relative airline punctuality.
 - Month-over-month percentage change
 - Common Table Expressions
 - Conditional categorisation
+
+## Reliability Scoring and Disruption Analysis
+
+The analysis evaluates airline operational reliability,
+recorded delay causes, route-level disruptions and
+airport departure performance.
+
+### Airline Reliability
+
+- Hawaiian Airlines achieved the highest reliability
+  score of 88.40, followed by Alaska at 86.42
+  and Delta at 85.89.
+- Spirit Airlines recorded the lowest score of 68.98.
+- American Eagle recorded the highest cancellation
+  rate of 5.10%.
+- Virgin America improved from eighth in punctuality
+  ranking to fifth in overall reliability ranking.
+
+### Delay Cause Contribution
+
+| Delay Cause | Delay Minutes | Contribution |
+|---|---:|---:|
+| Late Aircraft | 24,961,931 | 39.84% |
+| Airline | 20,172,956 | 32.20% |
+| Air System | 14,335,762 | 22.88% |
+| Weather | 3,100,233 | 4.95% |
+| Security | 80,985 | 0.13% |
+
+Late aircraft and airline-related delays accounted
+for approximately 72.04% of recorded cause-specific
+delay minutes.
+
+### Route-Level Disruption
+
+- JFK-DCA recorded the highest cancellation rate
+  of 10.58% among qualifying routes.
+- RDU-LGA followed at 10.49%.
+- LaGuardia appeared in seven of the ten routes
+  with the highest cancellation rates.
+
+### Airport Operational Performance
+
+- Chicago O'Hare recorded the highest average
+  departure delay of 14.15 minutes among
+  qualifying airports.
+- Newark followed at 13.64 minutes.
+- Baltimore recorded an average departure delay
+  of 13.34 minutes.
+
+### Operational Recommendations
+
+- Investigate aircraft turnaround and scheduling
+  processes associated with late aircraft delays.
+- Prioritise investigation of frequently disrupted
+  routes involving LaGuardia.
+- Examine departure operations at airports with
+  consistently high recorded delays.
+
+### Methodology and Limitations
+
+- Reliability score equals on-time completed flights
+  divided by all scheduled flights, multiplied by 100.
+- Cancelled, diverted and delayed flights do not
+  contribute to the reliability numerator.
+- This is a project-defined operational metric,
+  not an official airline reliability or safety score.
+- Delay contributions represent recorded attributed
+  minutes, not percentages of all flights.
+- Route and airport analyses exclude October because
+  its airport identifiers remain unmatched.
+- Routes require at least 1,000 scheduled flights.
+- Airport analysis requires at least 10,000
+  recorded departure-delay observations.
+- These thresholds are analytical design choices.
+- Findings describe historical 2015 operations
+  and do not establish causal relationships.
+
+### SQL Concepts Applied
+
+- Conditional aggregation
+- KPI calculation
+- Reliability scoring
+- Common Table Expressions
+- DENSE_RANK()
+- UNION ALL
+- Aggregate window functions
+- Multiple-table JOINs
+- Route and airport segmentation
