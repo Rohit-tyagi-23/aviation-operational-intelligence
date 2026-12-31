@@ -114,8 +114,10 @@ do not establish the causes of performance differences.
 - [x] Airline reliability scoring
 - [x] Delay cause contribution analysis
 - [x] Route and airport disruption analysis
+- [x] Views and query optimization
+- [x] Reusable analytical reporting views
+- [x] Composite indexing and execution plan benchmarking
 - [ ] Data cleaning and quality checks
-- [ ] Views and query optimization
 - [ ] Power BI dashboard
 - [ ] Final insights and documentation
 
