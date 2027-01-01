@@ -117,9 +117,11 @@ do not establish the causes of performance differences.
 - [x] Views and query optimization
 - [x] Reusable analytical reporting views
 - [x] Composite indexing and execution plan benchmarking
-- [ ] Data cleaning and quality checks
+- [x] Data quality checks and documented handling of inconsistencies
+- [x] Final SQL validation
+- [x] Final insights and SQL documentation
 - [ ] Power BI dashboard
-- [ ] Final insights and documentation
+- [ ] October airport identifier mapping (future enhancement)
 
 ## Relational Analysis and Data Quality
 
@@ -453,3 +455,91 @@ delay minutes.
 - Aggregate window functions
 - Multiple-table JOINs
 - Route and airport segmentation
+
+## Final Project Summary
+
+The SQL analytical pipeline is complete and includes
+database design, data validation, exploratory analysis,
+advanced SQL analytics, operational reliability scoring,
+reusable reporting views and performance optimization.
+
+### Final Validated KPIs
+
+| Metric | Value |
+|---|---:|
+| Total Flights | 5,819,079 |
+| Airlines | 14 |
+| Airport Reference Records | 322 |
+| On-Time Flights | 4,650,569 |
+| Eligible Flights | 5,714,008 |
+| On-Time Arrival Rate | 81.39% |
+| Operational Reliability Score | 79.92 |
+| Average Arrival Delay | 4.41 minutes |
+| Cancelled Flights | 89,884 |
+| Cancellation Rate | 1.54% |
+| Diverted Flights | 15,187 |
+| Diversion Rate | 0.26% |
+
+### Principal Business Insights
+
+- Hawaiian Airlines achieved the highest project-defined
+  reliability score of 88.40.
+- Spirit Airlines recorded the lowest score of 68.98.
+- February experienced the highest monthly cancellation
+  rate of 4.78%.
+- Late aircraft and airline-related delays accounted for
+  approximately 72.04% of recorded cause-specific delay
+  minutes.
+- LaGuardia appeared in seven of the ten qualifying
+  routes with the highest cancellation rates.
+- Composite indexing reduced the measured execution
+  time of a selective route query from 8.312 seconds
+  to 0.047 seconds.
+
+### Final Data Quality Assessment
+
+- Original database record counts were preserved.
+- Final operational KPIs were verified.
+- 5,332,914 flights were matched to airport references.
+- 486,165 October records remain unmatched.
+- Airport and route analysis covers 91.65% of the
+  original flight records.
+- Missing operational observations were not artificially
+  replaced with zero.
+- All four analytical views were individually tested.
+- A combined full-view reconciliation exceeded the
+  query timeout and was not completed.
+
+### Reproducing the Project
+
+1. Download the original dataset using Data/README.md.
+2. Execute 01_create_schema.sql.
+3. Configure and execute 02_import_data.sql once.
+4. Execute 03_validate_data.sql.
+5. Execute analysis scripts 04 through 10.
+6. Create reporting views using 11_create_analytical_views.sql.
+7. Create and benchmark the composite index using
+   12_indexing_and_query_optimization.sql.
+8. Execute 13_final_validation.sql.
+
+Do not repeat data ingestion or index creation on an
+already configured database without checking its state.
+
+### Future Enhancements
+
+- Resolve October airport identifiers using a verified
+  airport identifier mapping.
+- Complete the Power BI visualization layer.
+- Evaluate materialized summary tables for expensive
+  reporting queries.
+
+### Conclusion
+
+This project demonstrates an end-to-end SQL-based
+analytical workflow using over 5.8 million historical
+flight records, combining relational analysis,
+operational KPIs, business insights and measurable
+query optimization.
+
+The findings describe historical 2015 operations and
+should not be interpreted as current airline performance.
