@@ -120,8 +120,7 @@ do not establish the causes of performance differences.
 - [x] Data quality checks and documented handling of inconsistencies
 - [x] Final SQL validation
 - [x] Final insights and SQL documentation
-- [ ] Power BI dashboard
-- [ ] October airport identifier mapping (future enhancement)
+- [x] Power BI dashboard
 
 ## Relational Analysis and Data Quality
 
@@ -540,6 +539,58 @@ analytical workflow using over 5.8 million historical
 flight records, combining relational analysis,
 operational KPIs, business insights and measurable
 query optimization.
-
 The findings describe historical 2015 operations and
 should not be interpreted as current airline performance.
+
+## Power BI Dashboard
+
+The Power BI report connects to the MySQL analytical and reporting layer to visualize historical aviation operations through four interactive report pages.
+
+### 1. Executive Overview
+
+Provides an overview of flight volume, operational reliability, on-time performance, cancellations, and monthly trends.
+
+![Executive Overview](Docs/Dashboard%20Screenshots/01_executive_overview.png)
+
+### 2. Airline Performance
+
+Compares 14 airlines by reliability, cancellation rates, and average arrival delays.
+
+![Airline Performance](Docs/Dashboard%20Screenshots/02_airline_performance.png)
+
+### 3. Airport & Route Performance
+
+Analyzes departure delays across airports and cancellation rates across high-volume flight routes.
+
+October is excluded from airport and route analysis due to unmatched airport identifiers.
+
+![Airport and Route Performance](Docs/Dashboard%20Screenshots/03_airport_route_performance.png)
+
+### 4. Flight Disruption Analysis
+
+Analyzes monthly cancellations, diversions, and the contribution of five recorded delay causes.
+
+![Flight Disruption Analysis](Docs/Dashboard%20Screenshots/04_flight_disruption_analysis.png)
+
+## Power BI Reporting Layer Optimization
+
+Precomputed MySQL reporting tables were introduced to avoid repeatedly executing expensive aggregation queries during Power BI imports.
+
+| Reporting Table | Rows | Creation Time |
+|---|---:|---:|
+| bi_route_performance | 4,693 | 126.953 seconds |
+| bi_airport_performance | 322 | 98.562 seconds |
+| bi_delay_causes | 5 | 15.515 seconds |
+
+Subsequent validation and ranking queries displayed an execution time of 0.000 seconds in MySQL Workbench.
+
+These measurements describe the tested local environment and do not guarantee identical performance on other systems.
+
+The reporting tables represent historical data snapshots and require rebuilding if the source dataset changes.
+
+The reproducible SQL implementation is available in `SQL/14_create_bi_reporting_tables.sql`.
+
+## Future Enhancements
+
+- Resolve October airport identifier inconsistencies
+  to enable full-year airport and route analysis.
